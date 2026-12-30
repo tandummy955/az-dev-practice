@@ -24,4 +24,11 @@ app.get("/mentors", (req, res) => {
   ]);
 });
 
+app.get("/slots", (req, res) => {
+  res.json([
+    { id: 1, time: "10:00 AM", status: "available" },
+    { id: 2, time: "11:00 AM", status: "available" },
+  ]);
+});
+
 export default app;

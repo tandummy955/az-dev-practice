@@ -53,3 +53,16 @@ test("GET /mentors returns a list of mentors", async () => {
   assert.equal(mentors.length, 2);
   assert.equal(mentors[0].subject, "Graphs");
 });
+
+
+
+test("GET /slots returns a list of available slots", async () => {
+  const response = await fetch(`${baseURL}/slots`);
+
+  assert.equal(response.status, 200);
+
+  const slots = await response.json();
+
+  assert.equal(slots.length, 2);
+  assert.equal(slots[0].time, "10:00 AM");
+});
