@@ -10,4 +10,11 @@ app.get("/", (req, res) => {
   });
 });
 
+app.get("/health", (req, res) => {
+  res.status(200).json({
+    status: "ok",
+    service: "az-booking",
+  });
+});
+
 export default app;
